@@ -1,0 +1,33 @@
+[Unit]
+Description=Chat Server
+After=network.target
+
+[Service]
+Type=simple
+User=chat
+Group=chat
+
+# 工作目录
+WorkingDirectory=/opt/chat/server
+
+# 启动命令
+ExecStart=/usr/bin/node server.js
+
+# 环境变量
+Environment=PORT=3333
+Environment=DATA_DIR=/opt/chat/data
+Environment=DB_PATH=/opt/chat/data/chat.db
+
+# 重启策略
+Restart=always
+RestartSec=10
+
+# 日志
+StandardOutput=journal
+StandardError=journal
+
+# 资源限制（树莓派内存限制）
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target

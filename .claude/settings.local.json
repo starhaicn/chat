@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install:*)",
+      "Bash(findstr :3000)",
+      "Bash(findstr :5173)",
+      "Bash(tasklist)",
+      "Bash(findstr node:*)",
+      "Bash(curl -X POST http://localhost:3000 -H \"Content-Type: application/json\" -d '{}')",
+      "Bash(grep -r 3000 'D:/work/claude code/simple com/' --include=*.md --include=*.js --include=*.sh --include=*.conf --exclude-dir=node_modules --exclude-dir=.claude)",
+      "Bash(cp:*)",
+      "Bash(npm --version)",
+      "Bash(npm run:*)",
+      "Bash(echo \"   killall node 2>/dev/null || true\")",
+      "Bash(nginx:*)",
+      "Bash(find . -type f -name *.md -o -name *.json -o -name *.txt)",
+      "Bash(grep -o APP_VERSION.*v[0-9.]* D:/work/claude code/chat/client/dist/assets/index-*.js)",
+      "Bash(grep -E v0.3.[0-9] D:/work/claude code/chat/client/dist/assets/index-*.js)"
+    ]
+  }
+}

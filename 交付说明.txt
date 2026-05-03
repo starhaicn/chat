@@ -1,0 +1,43 @@
+  最终交付清单：
+
+  ✅ 代码修改完成：
+  - 删除 Windows/OpenWrt 相关内容
+  - 数据存储从 JSON 迁移到 SQLite
+  - 适配 Debian/Raspberry Pi OS
+
+  ✅ 部署配置完成：
+  - deploy/nginx.conf - nginx 配置（含 WebSocket 代理）
+  - deploy/chat.service - systemd 服务
+  - deploy/install-debian.sh - 自动安装脚本
+
+  ✅ 服务运行中：
+  - systemd 服务已启动 (chat.service)
+  - 已启用开机自启
+  - nginx 正常代理前端
+
+  ✅ 权限配置完成：
+  - starhai 用户可读写 /opt/chat
+  - 服务以 chat 用户安全运行
+
+  ✅ 功能测试通过：
+  - 前端页面正常
+  - 聊天功能正常
+  - 历史消息持久化到 SQLite
+
+  ---
+  后续工作流程：
+
+  更新代码时：
+  # 1. 在 Windows 修改代码
+  cd client && npm run build
+
+  # 2. 上传到树莓派
+  scp -r server/ starhai@192.168.2.114:/opt/chat/
+  scp -r client/dist/* starhai@192.168.2.114:/opt/chat/client/
+
+  # 3. 重启服务（如果需要）
+sudo systemctl restart chat
+sudo systemctl restart nginx
+
+  查看日志：
+  sudo journalctl -u chat.service -f
